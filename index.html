@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athletic Scholarship & Revenue Share Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #001E44;
+  --navy-light: #0a2d5c;
+  --navy-dark: #001232;
+  --cream: #FBFAF8;
+  --blue: #96BEE6;
+  --blue-light: #b8d4ef;
+  --blue-dark: #5a9ad4;
+  --green: #2e7d32;
+  --green-light: #e8f5e9;
+  --red: #c62828;
+  --red-light: #ffebee;
+  --amber: #f57f17;
+  --amber-light: #fff8e1;
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #eeeeee;
+  --gray-300: #e0e0e0;
+  --gray-400: #bdbdbd;
+  --gray-500: #9e9e9e;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --shadow-sm: 0 1px 2px rgba(0,30,68,0.06);
+  --shadow-md: 0 4px 12px rgba(0,30,68,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,30,68,0.12);
+  --radius: 8px;
+}
+ 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  font-size: 14px;
+  line-height: 1.5;
+}
+ 
+.mono { font-family: 'JetBrains Mono', monospace; }
+ 
+/* ── Header ── */
+.header {
+  background: var(--navy);
+  color: white;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.header-logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-logo .shield {
+  width: 32px; height: 32px;
+  background: var(--blue);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: var(--navy);
+}
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--blue-light);
+}
+.demo-badge {
+  background: var(--amber);
+  color: #000;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+ 
+/* ── Layout ── */
+.app {
+  margin-top: 56px;
+  display: flex;
+  min-height: calc(100vh - 56px);
+}
+ 
+/* ── Sidebar ── */
+.sidebar {
+  width: 220px;
+  background: var(--navy-dark);
+  padding: 16px 0;
+  flex-shrink: 0;
+  position: fixed;
+  top: 56px;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+}
+.sidebar-section {
+  padding: 8px 16px 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray-500);
+  font-weight: 600;
+}
+.sidebar-item {
+  padding: 10px 16px 10px 20px;
+  cursor: pointer;
+  color: var(--gray-400);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+}
+.sidebar-item:hover {
+  background: rgba(150,190,230,0.08);
+  color: var(--cream);
+}
+.sidebar-item.active {
+  background: rgba(150,190,230,0.12);
+  color: white;
+  border-left-color: var(--blue);
+}
+.sidebar-item .icon {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+ 
+/* ── Main content ── */
+.main {
+  margin-left: 220px;
+  flex: 1;
+  padding: 24px;
+  max-width: calc(100vw - 220px);
+}
+ 
+/* ── Top bar / sport selector ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.sport-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sport-selector label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.sport-selector select {
+  padding: 8px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: white;
+  color: var(--navy);
+  cursor: pointer;
+  min-width: 180px;
+}
+.year-pills {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.year-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--gray-300);
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--gray-600);
+}
+.year-pill.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+.year-pill:hover:not(.active) {
+  border-color: var(--blue);
+  color: var(--navy);
+}
+ 
+/* ── Cards ── */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+}
+.card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+ 
+/* ── KPI cards ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.kpi-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  border-top: 3px solid var(--navy);
+}
+.kpi-card.green { border-top-color: var(--green); }
+.kpi-card.blue { border-top-color: var(--blue-dark); }
+.kpi-card.amber { border-top-color: var(--amber); }
+.kpi-card.red { border-top-color: var(--red); }
+ 
+.kpi-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gray-500);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.kpi-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 6px;
+}
+.kpi-bar {
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.kpi-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+.kpi-bar-fill.navy { background: var(--navy); }
+.kpi-bar-fill.green { background: var(--green); }
+.kpi-bar-fill.blue { background: var(--blue-dark); }
+.kpi-bar-fill.amber { background: var(--amber); }
+.kpi-bar-fill.red { background: var(--red); }
+ 
+/* ── Dashboard grid ── */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.dash-grid .card { min-height: 260px; }
+ 
+/* ── Tables ── */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  background: var(--gray-50);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--gray-600);
+  font-weight: 700;
+  border-bottom: 2px solid var(--gray-200);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+th.right, td.right { text-align: right; }
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  white-space: nowrap;
+}
+tr:hover td {
+  background: rgba(150,190,230,0.06);
+}
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill-green { background: var(--green-light); color: var(--green); }
+.pill-red { background: var(--red-light); color: var(--red); }
+.pill-amber { background: var(--amber-light); color: var(--amber); }
+.pill-blue { background: rgba(150,190,230,0.2); color: var(--navy); }
+ 
+/* ── Search / Filter ── */
+.filter-bar {
+  padding: 12px 20px;
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid var(--gray-200);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filter-bar input, .filter-bar select {
+  padding: 7px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--gray-50);
+}
+.filter-bar input { min-width: 240px; }
+.filter-bar input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(150,190,230,0.2);
+}
+.count-badge {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-left: auto;
+  font-weight: 500;
+}
+ 
+/* ── Projection table ── */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.proj-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+}
+.proj-card-header {
+  background: var(--navy);
+  color: white;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.proj-card-header .infl {
+  font-size: 11px;
+  opacity: 0.7;
+  font-weight: 400;
+}
+.proj-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13px;
+}
+.proj-row:last-child { border-bottom: none; }
+.proj-row .label { color: var(--gray-600); }
+.proj-row .val { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+ 
+/* ── Payment calendar ── */
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+.status-dot.paid { background: var(--green); }
+.status-dot.pending { background: var(--amber); }
+.status-dot.outstanding { background: var(--red); }
+.status-dot.scheduled { background: var(--blue-dark); }
+ 
+/* ── Rev share grid ── */
+.rev-cell {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+.rev-cell.zero { color: var(--gray-400); }
+ 
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .dash-grid { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+ 
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--gray-400); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-500); }
+ 
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+</style>
+</head>
+<body>
+ 
+<div class="header">
+  <div class="header-logo">
+    <div class="shield">PS</div>
+    Athletic Finance Tracker
+  </div>
+  <div class="header-right">
+    <span class="demo-badge">Demo Data</span>
+    <span>2026–2027</span>
+  </div>
+</div>
+ 
+<div class="app">
+  <div class="sidebar">
+    <div class="sidebar-section">Views</div>
+    <div class="sidebar-item active" data-view="dashboard">
+      <span class="icon">◫</span> Dashboard
+    </div>
+    <div class="sidebar-item" data-view="athletes">
+      <span class="icon">☰</span> Athlete Roster
+    </div>
+    <div class="sidebar-item" data-view="compensation">
+      <span class="icon">$</span> Compensation
+    </div>
+    <div class="sidebar-item" data-view="projection">
+      <span class="icon">⇡</span> Multi-Year Projection
+    </div>
+    <div class="sidebar-item" data-view="payments">
+      <span class="icon">◉</span> Payments & Rev Share
+    </div>
+    <div class="sidebar-section" style="margin-top:16px">Reference</div>
+    <div class="sidebar-item" data-view="costs">
+      <span class="icon">⚙</span> Program Costs
+    </div>
+  </div>
+ 
+  <div class="main" id="main-content"></div>
+</div>
+ 
+<script>
+// ════════════════════════════════════════════════
+// MOCK DATA ENGINE
+// ════════════════════════════════════════════════
+ 
+const SPORTS = [
+  { name: "Football", cap: 19200000, limit: 105, equiv: 85, headcount: true },
+  { name: "M. Basketball", cap: 4800000, limit: 15, equiv: 13, headcount: true },
+  { name: "W. Basketball", cap: 3600000, limit: 15, equiv: 15, headcount: true },
+  { name: "Wrestling", cap: 1200000, limit: 35, equiv: 9.9, headcount: false },
+  { name: "W. Volleyball", cap: 1600000, limit: 18, equiv: 12, headcount: true },
+  { name: "M. Golf", cap: 500000, limit: 12, equiv: 4.5, headcount: false },
+  { name: "W. Soccer", cap: 1400000, limit: 30, equiv: 14, headcount: false },
+  { name: "W. Lacrosse", cap: 1200000, limit: 35, equiv: 12, headcount: false },
+  { name: "M. Track & Field", cap: 900000, limit: 40, equiv: 12.6, headcount: false },
+  { name: "Field Hockey", cap: 1100000, limit: 25, equiv: 12, headcount: false }
+];
+ 
+const FIRST_NAMES = ["James","Olivia","Liam","Emma","Noah","Ava","Mason","Sophia","Lucas","Isabella","Ethan","Mia","Logan","Charlotte","Aiden","Amelia","Jackson","Harper","Sebastian","Evelyn","Caleb","Abigail","Owen","Emily","Ryan","Madison","Nathan","Grace","Tyler","Chloe","Dylan","Ella","Hunter","Scarlett","Connor","Aria","Jordan","Riley","Kai","Zoey","Marcus","Lily","Devon","Layla","Bryce","Nora","Cole","Aubrey","Trent","Hannah"];
+const LAST_NAMES = ["Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis","Rodriguez","Martinez","Anderson","Taylor","Thomas","Jackson","White","Harris","Martin","Thompson","Moore","Young","Allen","King","Wright","Scott","Hill","Green","Adams","Baker","Nelson","Carter","Mitchell","Perez","Roberts","Turner","Phillips","Campbell","Parker","Evans","Edwards","Collins"];
+ 
+const POSITIONS = {
+  "Football": ["QB","RB","WR","TE","OT","IOL","DE","DT","LB","CB","S","K","P"],
+  "M. Basketball": ["PG","SG","SF","PF","C"],
+  "W. Basketball": ["PG","SG","SF","PF","C"],
+  "Wrestling": ["125","133","141","149","157","165","174","184","197","285"],
+  "W. Volleyball": ["S","OH","MB","L","OPP","DS"],
+  "M. Golf": ["—"],
+  "W. Soccer": ["GK","D","M","F"],
+  "W. Lacrosse": ["A","M","D","GK"],
+  "M. Track & Field": ["Sprint","Mid","Long","Throws","Jumps","Multi"],
+  "Field Hockey": ["GK","D","M","F"]
+};
+ 
+const RESIDENCIES = ["IS","IS","IS","IS","IS","OS","OS","OS","INT"];
+const CREDIT_LEVELS = ["<60","60+"];
+const MAJORS = ["Standard","Standard","Standard","Sci/IST/EMS","Bus/Eng","Graduate"];
+const HOUSING = ["Off-Campus","Curtin","Hamilton","Martin","Nittany Apt - Garden","Nittany Apt - Townhomes"];
+const SCHOL_TYPES = ["Dollar","Percentage","Elements"];
+const ELEMENT_PACKAGES = ["Tuition","T+Fees","T+F+Room","T+F+R+FullMeals","T+F+R+FM+Books","T+F+R+FM+B+COA"];
+const STATUSES = ["Active","Active","Active","Active","Active","Active","Active","Active","Medical Exempt","Walk-On"];
+ 
+const TYPE_MAPPER = {
+  "IS|<60": {psu: 22959, ncaa: 22959, tuition: 10439},
+  "IS|60+": {psu: 23780, ncaa: 23780, tuition: 11260},
+  "OS|<60": {psu: 34807, ncaa: 34807, tuition: 22287},
+  "OS|60+": {psu: 35926, ncaa: 35926, tuition: 23406},
+  "INT|<60": {psu: 35603, ncaa: 35603, tuition: 22287},
+  "INT|60+": {psu: 36722, ncaa: 36722, tuition: 23406},
+  "IS|Sci": {psu: 24917, ncaa: 24917, tuition: 12397},
+  "OS|Sci": {psu: 37328, ncaa: 37328, tuition: 24808},
+  "IS|Bus": {psu: 25909, ncaa: 25909, tuition: 13389},
+  "OS|Bus": {psu: 38848, ncaa: 38848, tuition: 26328},
+  "IS|Grad": {psu: 25763, ncaa: 25763, tuition: 13243},
+  "OS|Grad": {psu: 36854, ncaa: 36854, tuition: 24334},
+};
+ 
+function getMaxAward(res, credits, major) {
+  let key;
+  if (major === "Sci/IST/EMS") key = res + "|Sci";
+  else if (major === "Bus/Eng") key = res + "|Bus";
+  else if (major === "Graduate") key = res + "|Grad";
+  else key = res + "|" + credits;
+  return TYPE_MAPPER[key] || {psu: 22959, ncaa: 22959, tuition: 10439};
+}
+ 
+function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function randBetween(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function fmt(n) { return new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:0, maximumFractionDigits:0}).format(n); }
+function fmtPct(n) { return (n * 100).toFixed(1) + '%'; }
+ 
+// Generate athletes
+let athletes = [];
+let idCounter = 100001;
+ 
+SPORTS.forEach(sport => {
+  const count = Math.min(sport.limit, randBetween(Math.floor(sport.limit * 0.6), sport.limit));
+  for (let i = 0; i < count; i++) {
+    const res = rand(RESIDENCIES);
+    const credits = rand(CREDIT_LEVELS);
+    const major = rand(MAJORS);
+    const awards = getMaxAward(res, credits, major);
+    const isNewStudent = Math.random() < 0.25;
+    const status = rand(STATUSES);
+    const isWalkOn = status === "Walk-On";
+ 
+    let scholType, scholDollar, scholPct, scholElements, scholAmount;
+    if (isWalkOn) {
+      scholType = "—"; scholDollar = 0; scholPct = 0; scholElements = ""; scholAmount = 0;
+    } else if (sport.headcount && Math.random() < 0.7) {
+      scholType = "Dollar";
+      scholDollar = awards.ncaa;
+      scholAmount = scholDollar;
+      scholPct = 1;
+      scholElements = "";
+    } else {
+      scholType = rand(SCHOL_TYPES);
+      if (scholType === "Dollar") {
+        scholDollar = Math.round(awards.ncaa * (0.2 + Math.random() * 0.8));
+        scholAmount = scholDollar;
+        scholPct = scholDollar / awards.ncaa;
+        scholElements = "";
+      } else if (scholType === "Percentage") {
+        scholPct = Math.round((0.15 + Math.random() * 0.85) * 100) / 100;
+        scholAmount = Math.round(awards.ncaa * scholPct);
+        scholDollar = scholAmount;
+        scholElements = "";
+      } else {
+        scholElements = rand(ELEMENT_PACKAGES);
+        scholPct = 0.3 + Math.random() * 0.7;
+        scholAmount = Math.round(awards.ncaa * scholPct);
+        scholDollar = scholAmount;
+      }
+    }
+ 
+    const revShare = (sport.name === "Football" || sport.name === "M. Basketball" || sport.name === "W. Basketball")
+      ? (isWalkOn ? 0 : Math.round(randBetween(5000, 80000) / 100) * 100)
+      : (Math.random() < 0.3 ? Math.round(randBetween(1000, 15000) / 100) * 100 : 0);
+ 
+    const alston = isWalkOn ? 0 : (Math.random() < 0.6 ? randBetween(2000, 5980) : 0);
+    const nilExternal = Math.random() < 0.2 ? Math.round(randBetween(5000, 200000) / 1000) * 1000 : 0;
+ 
+    const ncaaEquiv = scholAmount / awards.ncaa;
+ 
+    athletes.push({
+      id: "PSU" + (idCounter++),
+      sport: sport.name,
+      firstName: rand(FIRST_NAMES),
+      lastName: rand(LAST_NAMES),
+      position: rand(POSITIONS[sport.name]),
+      residency: res,
+      credits: credits,
+      major: major,
+      isNew: isNewStudent,
+      housing: rand(HOUSING),
+      fallStatus: status,
+      springStatus: status === "Walk-On" ? "Walk-On" : "Active",
+      seasonsUsed: randBetween(0, 4),
+      seasonsRemain: 0,
+      dsa: Math.random() < 0.05,
+      scholType,
+      scholDollar,
+      scholPct,
+      scholElements,
+      scholAmount,
+      revShare,
+      alston,
+      nilExternal,
+      totalFromAthletics: scholAmount + revShare + alston,
+      grandTotal: scholAmount + revShare + alston + nilExternal,
+      maxPSU: awards.psu,
+      maxNCAA: awards.ncaa,
+      ncaaEquiv,
+      paymentFreq: rand(["Monthly","Semester","Quarterly"]),
+      paymentsMade: randBetween(0, 6),
+    });
+    athletes[athletes.length - 1].seasonsRemain = Math.max(0, 5 - athletes[athletes.length - 1].seasonsUsed);
+  }
+});
+ 
+// ════════════════════════════════════════════════
+// APP STATE
+// ════════════════════════════════════════════════
+ 
+let state = {
+  view: 'dashboard',
+  sport: 'All Sports',
+  year: 0,
+  search: '',
+  statusFilter: 'All',
+  sortCol: null,
+  sortDir: 1
+};
+ 
+function getFiltered() {
+  let list = athletes;
+  if (state.sport !== 'All Sports') list = list.filter(a => a.sport === state.sport);
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    list = list.filter(a => (a.firstName + ' ' + a.lastName).toLowerCase().includes(q) || a.id.toLowerCase().includes(q) || a.sport.toLowerCase().includes(q));
+  }
+  if (state.statusFilter !== 'All') list = list.filter(a => a.fallStatus === state.statusFilter);
+  return list;
+}
+ 
+function getSportStats(sportName) {
+  const list = sportName === 'All Sports' ? athletes : athletes.filter(a => a.sport === sportName);
+  const sportDef = sportName === 'All Sports' ? null : SPORTS.find(s => s.name === sportName);
+  const cap = sportName === 'All Sports' ? SPORTS.reduce((s,sp) => s+sp.cap,0) : (sportDef?.cap || 0);
+  const totalSchol = list.reduce((s,a) => s + a.scholAmount, 0);
+  const totalRev = list.reduce((s,a) => s + a.revShare, 0);
+  const totalAlston = list.reduce((s,a) => s + a.alston, 0);
+  const totalNIL = list.reduce((s,a) => s + a.nilExternal, 0);
+  const totalAthletics = list.reduce((s,a) => s + a.totalFromAthletics, 0);
+  const equivUsed = list.reduce((s,a) => s + a.ncaaEquiv, 0);
+  const equivLimit = sportName === 'All Sports' ? SPORTS.reduce((s,sp) => s+sp.equiv,0) : (sportDef?.equiv || 0);
+  const rosterLimit = sportName === 'All Sports' ? SPORTS.reduce((s,sp) => s+sp.limit,0) : (sportDef?.limit || 0);
+  const activeCount = list.filter(a => a.fallStatus === 'Active').length;
+  const onAid = list.filter(a => a.scholAmount > 0).length;
+  const dsaCount = list.filter(a => a.dsa).length;
+  return { list, cap, totalSchol, totalRev, totalAlston, totalNIL, totalAthletics, equivUsed, equivLimit, rosterLimit, activeCount, onAid, dsaCount, count: list.length };
+}
+ 
+// ════════════════════════════════════════════════
+// RENDERERS
+// ════════════════════════════════════════════════
+ 
+function renderTopBar(showYear = true) {
+  return `
+    <div class="top-bar">
+      <div class="sport-selector">
+        <label>Sport</label>
+        <select id="sportSelect">
+          <option>All Sports</option>
+          ${SPORTS.map(s => `<option ${state.sport===s.name?'selected':''}>${s.name}</option>`).join('')}
+        </select>
+      </div>
+      ${showYear ? `
+      <div class="year-pills">
+        ${['2026-27','2027-28','2028-29','2029-30'].map((y,i) => `
+          <div class="year-pill ${state.year===i?'active':''}" data-year="${i}">${y}</div>
+        `).join('')}
+      </div>` : ''}
+    </div>
+  `;
+}
+ 
+function renderDashboard() {
+  const s = getSportStats(state.sport);
+  const scholPct = s.cap > 0 ? s.totalSchol / s.cap : 0;
+  const revPct = s.cap > 0 ? s.totalRev / s.cap : 0;
+  const equivPct = s.equivLimit > 0 ? s.equivUsed / s.equivLimit : 0;
+  const capUsed = s.totalSchol + s.totalRev + s.totalAlston;
+  const capRemain = s.cap - capUsed;
+ 
+  return renderTopBar(false) + `
+    <div class="kpi-grid animate-in">
+      <div class="kpi-card">
+        <div class="kpi-label">Scholarship Budget</div>
+        <div class="kpi-value">${fmt(s.totalSchol)}</div>
+        <div class="kpi-sub">of ${fmt(s.cap)} budgeted · ${fmtPct(scholPct)} used</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill navy" style="width:${Math.min(scholPct*100,100)}%"></div></div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Revenue Share</div>
+        <div class="kpi-value">${fmt(s.totalRev)}</div>
+        <div class="kpi-sub">${s.list.filter(a=>a.revShare>0).length} athletes receiving</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill blue" style="width:${Math.min(revPct*100,100)}%"></div></div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Alston Benefits</div>
+        <div class="kpi-value">${fmt(s.totalAlston)}</div>
+        <div class="kpi-sub">${s.list.filter(a=>a.alston>0).length} athletes · avg ${fmt(s.totalAlston / Math.max(1,s.list.filter(a=>a.alston>0).length))}</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">NIL External</div>
+        <div class="kpi-value">${fmt(s.totalNIL)}</div>
+        <div class="kpi-sub">${s.list.filter(a=>a.nilExternal>0).length} athletes with deals</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cap Remaining</div>
+        <div class="kpi-value">${fmt(capRemain)}</div>
+        <div class="kpi-sub">${fmt(capUsed)} committed of ${fmt(s.cap)}</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill ${capRemain < 0 ? 'red' : 'green'}" style="width:${Math.min((capUsed/Math.max(s.cap,1))*100,100)}%"></div></div>
+      </div>
+      <div class="kpi-card ${equivPct > 1 ? 'red' : ''}">
+        <div class="kpi-label">Equivalency Used</div>
+        <div class="kpi-value mono">${s.equivUsed.toFixed(1)} / ${s.equivLimit.toFixed(1)}</div>
+        <div class="kpi-sub">${fmtPct(equivPct)} of limit</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill ${equivPct > 1 ? 'red' : 'navy'}" style="width:${Math.min(equivPct*100,100)}%"></div></div>
+      </div>
+    </div>
+ 
+    <div class="dash-grid animate-in" style="animation-delay:0.1s">
+      <div class="card">
+        <div class="card-header">◫ Roster Summary</div>
+        <div style="padding:20px;">
+          <table>
+            <tr><td style="color:var(--gray-600)">Total Athletes</td><td class="right mono" style="font-weight:600">${s.count}</td></tr>
+            <tr><td style="color:var(--gray-600)">Fall Active</td><td class="right mono" style="font-weight:600">${s.activeCount}</td></tr>
+            <tr><td style="color:var(--gray-600)">On Scholarship</td><td class="right mono" style="font-weight:600">${s.onAid}</td></tr>
+            <tr><td style="color:var(--gray-600)">Walk-Ons</td><td class="right mono" style="font-weight:600">${s.list.filter(a=>a.fallStatus==='Walk-On').length}</td></tr>
+            <tr><td style="color:var(--gray-600)">Roster Limit</td><td class="right mono" style="font-weight:600">${s.rosterLimit}</td></tr>
+            <tr><td style="color:var(--gray-600)">DSA Designations</td><td class="right mono" style="font-weight:600">${s.dsaCount}</td></tr>
+            <tr><td style="color:var(--gray-600)">Medical Exempt</td><td class="right mono" style="font-weight:600">${s.list.filter(a=>a.fallStatus==='Medical Exempt').length}</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">$ Budget by Category</div>
+        <div style="padding:20px;">
+          ${renderMiniBar("Scholarship", s.totalSchol, s.cap, "navy")}
+          ${renderMiniBar("Revenue Share", s.totalRev, s.cap * 0.3, "blue")}
+          ${renderMiniBar("Alston", s.totalAlston, s.cap * 0.1, "green")}
+          ${renderMiniBar("NIL External", s.totalNIL, s.totalNIL * 1.2 || 100000, "amber")}
+          <div style="margin-top:16px; padding-top:12px; border-top:2px solid var(--gray-200); display:flex; justify-content:space-between; font-weight:700;">
+            <span>Total Athlete Value</span>
+            <span class="mono">${fmt(s.totalAthletics + s.totalNIL)}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="card animate-in" style="animation-delay:0.2s">
+      <div class="card-header">⇡ Top Compensated Athletes</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Sport</th><th>Pos</th><th class="right">Scholarship</th><th class="right">Rev Share</th><th class="right">Alston</th><th class="right">NIL</th><th class="right">Grand Total</th></tr></thead>
+          <tbody>
+            ${s.list.sort((a,b)=>b.grandTotal-a.grandTotal).slice(0,10).map(a => `
+              <tr>
+                <td style="font-weight:600">${a.lastName}, ${a.firstName}</td>
+                <td>${a.sport}</td>
+                <td>${a.position}</td>
+                <td class="right mono">${fmt(a.scholAmount)}</td>
+                <td class="right mono">${fmt(a.revShare)}</td>
+                <td class="right mono">${fmt(a.alston)}</td>
+                <td class="right mono">${a.nilExternal > 0 ? fmt(a.nilExternal) : '—'}</td>
+                <td class="right mono" style="font-weight:700">${fmt(a.grandTotal)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+ 
+function renderMiniBar(label, val, max, color) {
+  const pct = max > 0 ? Math.min(val/max, 1) : 0;
+  return `
+    <div style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+        <span style="font-size:13px; color:var(--gray-600)">${label}</span>
+        <span class="mono" style="font-size:13px; font-weight:600">${fmt(val)}</span>
+      </div>
+      <div class="kpi-bar"><div class="kpi-bar-fill ${color}" style="width:${pct*100}%"></div></div>
+    </div>
+  `;
+}
+ 
+function renderAthletes() {
+  const list = getFiltered();
+  return renderTopBar(false) + `
+    <div class="card animate-in">
+      <div class="card-header">☰ Athlete Master Roster</div>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search name, ID, or sport..." value="${state.search}">
+        <select id="statusFilter">
+          <option ${state.statusFilter==='All'?'selected':''}>All</option>
+          <option ${state.statusFilter==='Active'?'selected':''}>Active</option>
+          <option ${state.statusFilter==='Walk-On'?'selected':''}>Walk-On</option>
+          <option ${state.statusFilter==='Medical Exempt'?'selected':''}>Medical Exempt</option>
+        </select>
+        <span class="count-badge">${list.length} athletes</span>
+      </div>
+      <div class="table-wrap" style="max-height:calc(100vh - 260px); overflow-y:auto;">
+        <table>
+          <thead><tr>
+            <th>ID</th><th>Name</th><th>Sport</th><th>Pos</th><th>Res</th><th>Credits</th><th>Major</th>
+            <th>Status</th><th>Housing</th><th>Seasons</th><th>Schol Type</th>
+            <th class="right">Scholarship</th><th class="right">NCAA Equiv</th>
+          </tr></thead>
+          <tbody>
+            ${list.slice(0,100).map(a => `
+              <tr>
+                <td class="mono" style="font-size:12px; color:var(--gray-500)">${a.id}</td>
+                <td style="font-weight:600">${a.lastName}, ${a.firstName}</td>
+                <td>${a.sport}</td>
+                <td>${a.position}</td>
+                <td><span class="pill ${a.residency==='IS'?'pill-green':a.residency==='OS'?'pill-blue':'pill-amber'}">${a.residency}</span></td>
+                <td>${a.credits}</td>
+                <td style="font-size:12px">${a.major}</td>
+                <td><span class="pill ${a.fallStatus==='Active'?'pill-green':a.fallStatus==='Walk-On'?'pill-blue':'pill-amber'}">${a.fallStatus}</span></td>
+                <td style="font-size:12px">${a.housing}</td>
+                <td class="mono">${a.seasonsUsed}/${a.seasonsUsed + a.seasonsRemain}</td>
+                <td>${a.scholType}</td>
+                <td class="right mono">${fmt(a.scholAmount)}</td>
+                <td class="right mono">${a.ncaaEquiv.toFixed(2)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+ 
+function renderCompensation() {
+  const list = getFiltered().filter(a => a.grandTotal > 0);
+  return renderTopBar(false) + `
+    <div class="card animate-in">
+      <div class="card-header">$ Athlete Compensation Summary — What Each Athlete Receives</div>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search name or sport..." value="${state.search}">
+        <span class="count-badge">${list.length} athletes with compensation</span>
+      </div>
+      <div class="table-wrap" style="max-height:calc(100vh - 260px); overflow-y:auto;">
+        <table>
+          <thead><tr>
+            <th>Name</th><th>Sport</th><th>Status</th><th>Schol Type</th>
+            <th class="right">Scholarship $</th><th class="right">Rev Share $</th>
+            <th class="right">Alston $</th><th class="right">Total Athletics</th>
+            <th class="right">NIL External</th><th class="right">Grand Total</th>
+            <th class="right">NCAA Equiv</th>
+          </tr></thead>
+          <tbody>
+            ${list.sort((a,b)=>b.grandTotal-a.grandTotal).slice(0,100).map(a => `
+              <tr>
+                <td style="font-weight:600">${a.lastName}, ${a.firstName}</td>
+                <td>${a.sport}</td>
+                <td><span class="pill ${a.fallStatus==='Active'?'pill-green':'pill-blue'}">${a.fallStatus}</span></td>
+                <td>${a.scholType}${a.scholType==='Elements'?' ('+a.scholElements+')':a.scholType==='Percentage'?' ('+fmtPct(a.scholPct)+')':''}</td>
+                <td class="right mono">${fmt(a.scholAmount)}</td>
+                <td class="right mono">${a.revShare > 0 ? fmt(a.revShare) : '—'}</td>
+                <td class="right mono">${a.alston > 0 ? fmt(a.alston) : '—'}</td>
+                <td class="right mono" style="font-weight:600">${fmt(a.totalFromAthletics)}</td>
+                <td class="right mono">${a.nilExternal > 0 ? fmt(a.nilExternal) : '—'}</td>
+                <td class="right mono" style="font-weight:700; color:var(--navy)">${fmt(a.grandTotal)}</td>
+                <td class="right mono">${a.ncaaEquiv.toFixed(2)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+ 
+function renderProjection() {
+  const s = getSportStats(state.sport);
+  const inflRate = 0.03;
+  const years = [
+    {label:"2026-2027", mult:1, infl:"Base Year"},
+    {label:"2027-2028", mult:1.03, infl:"+3%"},
+    {label:"2028-2029", mult:1.0609, infl:"+6%"},
+    {label:"2029-2030", mult:1.0927, infl:"+9%"}
+  ];
+ 
+  return renderTopBar(false) + `
+    <h2 style="font-size:16px; font-weight:700; color:var(--navy); margin-bottom:20px; text-transform:uppercase; letter-spacing:0.5px;">
+      4-Year Financial Projection ${state.sport !== 'All Sports' ? '— ' + state.sport : ''}
+    </h2>
+    <div class="proj-grid animate-in">
+      ${years.map(y => {
+        const schol = Math.round(s.totalSchol * y.mult);
+        const rev = Math.round(s.totalRev * y.mult);
+        const alst = Math.round(s.totalAlston * y.mult);
+        const total = schol + rev + alst;
+        const equivUsed = s.equivUsed;
+        return `
+          <div class="proj-card">
+            <div class="proj-card-header">${y.label}<br><span class="infl">${y.infl}</span></div>
+            <div class="proj-row"><span class="label">Scholarship</span><span class="val">${fmt(schol)}</span></div>
+            <div class="proj-row"><span class="label">Revenue Share</span><span class="val">${fmt(rev)}</span></div>
+            <div class="proj-row"><span class="label">Alston</span><span class="val">${fmt(alst)}</span></div>
+            <div class="proj-row" style="background:var(--gray-50);font-weight:700"><span>Total</span><span class="val">${fmt(total)}</span></div>
+            <div class="proj-row"><span class="label">On Scholarship</span><span class="val">${s.onAid}</span></div>
+            <div class="proj-row"><span class="label">Equiv. Used</span><span class="val">${equivUsed.toFixed(1)}</span></div>
+            <div class="proj-row"><span class="label">Budget</span><span class="val">${fmt(Math.round(s.cap * y.mult))}</span></div>
+            <div class="proj-row"><span class="label">Remaining</span><span class="val" style="color:${(s.cap*y.mult-total)>0?'var(--green)':'var(--red)'}">${fmt(Math.round(s.cap * y.mult - total))}</span></div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+ 
+    <div class="card animate-in" style="animation-delay:0.1s">
+      <div class="card-header">⇡ Year-over-Year Impact</div>
+      <div style="padding:20px">
+        <table>
+          <thead><tr><th>Category</th>${years.map(y=>`<th class="right">${y.label}</th>`).join('')}<th class="right">4-Year Total</th></tr></thead>
+          <tbody>
+            ${[
+              {label:"Scholarship", base:s.totalSchol},
+              {label:"Revenue Share", base:s.totalRev},
+              {label:"Alston", base:s.totalAlston},
+            ].map(cat => `
+              <tr>
+                <td style="font-weight:600">${cat.label}</td>
+                ${years.map(y => `<td class="right mono">${fmt(Math.round(cat.base * y.mult))}</td>`).join('')}
+                <td class="right mono" style="font-weight:700">${fmt(Math.round(cat.base * years.reduce((s,y)=>s+y.mult,0)))}</td>
+              </tr>
+            `).join('')}
+            <tr style="border-top:2px solid var(--gray-300)">
+              <td style="font-weight:700">Total</td>
+              ${years.map(y => `<td class="right mono" style="font-weight:700">${fmt(Math.round((s.totalSchol+s.totalRev+s.totalAlston)*y.mult))}</td>`).join('')}
+              <td class="right mono" style="font-weight:700; color:var(--navy)">${fmt(Math.round((s.totalSchol+s.totalRev+s.totalAlston)*years.reduce((sum,y)=>sum+y.mult,0)))}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+ 
+function renderPayments() {
+  const list = getFiltered().filter(a => a.revShare > 0 || a.scholAmount > 0);
+  const months = ['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
+ 
+  return renderTopBar(false) + `
+    <div class="kpi-grid animate-in" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpi-card green">
+        <div class="kpi-label">Paid YTD</div>
+        <div class="kpi-value">${fmt(list.reduce((s,a)=> s + Math.round(a.totalFromAthletics * (a.paymentsMade / 12)), 0))}</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Outstanding</div>
+        <div class="kpi-value">${fmt(list.reduce((s,a)=> s + Math.round(a.totalFromAthletics * ((12-a.paymentsMade) / 12)), 0))}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Next Payment Run</div>
+        <div class="kpi-value" style="font-size:22px">Apr 1, 2027</div>
+      </div>
+    </div>
+ 
+    <div class="card animate-in" style="animation-delay:0.1s; margin-bottom:24px">
+      <div class="card-header">◉ Revenue Share Monthly Tracker</div>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search..." value="${state.search}">
+        <span class="count-badge">${list.filter(a=>a.revShare>0).length} athletes with rev share</span>
+      </div>
+      <div class="table-wrap" style="max-height:400px; overflow-y:auto;">
+        <table>
+          <thead><tr>
+            <th>Name</th><th>Sport</th>
+            ${months.map(m => `<th class="right" style="font-size:10px">${m}</th>`).join('')}
+            <th class="right">Total</th><th>Status</th>
+          </tr></thead>
+          <tbody>
+            ${list.filter(a=>a.revShare>0).sort((a,b)=>b.revShare-a.revShare).slice(0,40).map(a => {
+              const monthly = Math.round(a.revShare / 12);
+              return `<tr>
+                <td style="font-weight:600">${a.lastName}, ${a.firstName}</td>
+                <td style="font-size:12px">${a.sport}</td>
+                ${months.map((m,i) => {
+                  const paid = i < a.paymentsMade;
+                  return `<td class="right rev-cell ${paid?'':'zero'}">${paid ? fmt(monthly) : '—'}</td>`;
+                }).join('')}
+                <td class="right mono" style="font-weight:600">${fmt(a.revShare)}</td>
+                <td><span class="pill ${a.paymentsMade>=12?'pill-green':a.paymentsMade>0?'pill-amber':'pill-red'}">${a.paymentsMade>=12?'PAID':a.paymentsMade>0?'IN PROGRESS':'PENDING'}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+ 
+    <div class="card animate-in" style="animation-delay:0.2s">
+      <div class="card-header">◉ Payment Schedule</div>
+      <div class="table-wrap" style="max-height:400px; overflow-y:auto;">
+        <table>
+          <thead><tr>
+            <th>Name</th><th>Category</th><th class="right">Annual $</th><th>Frequency</th>
+            <th class="right">Per Period</th><th class="right">Paid YTD</th><th class="right">Remaining</th><th>Status</th>
+          </tr></thead>
+          <tbody>
+            ${list.sort((a,b)=>b.totalFromAthletics-a.totalFromAthletics).slice(0,50).flatMap(a => {
+              const rows = [];
+              if (a.scholAmount > 0) {
+                const periods = a.paymentFreq === 'Monthly' ? 12 : a.paymentFreq === 'Semester' ? 2 : 4;
+                const perPeriod = Math.round(a.scholAmount / periods);
+                const paidPeriods = Math.min(a.paymentsMade, periods);
+                rows.push(`<tr>
+                  <td style="font-weight:600">${a.lastName}, ${a.firstName}</td>
+                  <td><span class="pill pill-blue">Scholarship</span></td>
+                  <td class="right mono">${fmt(a.scholAmount)}</td>
+                  <td>${a.paymentFreq}</td>
+                  <td class="right mono">${fmt(perPeriod)}</td>
+                  <td class="right mono">${fmt(perPeriod * paidPeriods)}</td>
+                  <td class="right mono">${fmt(a.scholAmount - perPeriod * paidPeriods)}</td>
+                  <td><span class="status-dot ${paidPeriods>=periods?'paid':paidPeriods>0?'pending':'outstanding'}"></span>${paidPeriods>=periods?'Complete':paidPeriods>0?'In Progress':'Pending'}</td>
+                </tr>`);
+              }
+              if (a.revShare > 0) {
+                const monthly = Math.round(a.revShare / 12);
+                rows.push(`<tr>
+                  <td style="font-weight:600">${a.lastName}, ${a.firstName}</td>
+                  <td><span class="pill pill-green">Rev Share</span></td>
+                  <td class="right mono">${fmt(a.revShare)}</td>
+                  <td>Monthly</td>
+                  <td class="right mono">${fmt(monthly)}</td>
+                  <td class="right mono">${fmt(monthly * a.paymentsMade)}</td>
+                  <td class="right mono">${fmt(a.revShare - monthly * a.paymentsMade)}</td>
+                  <td><span class="status-dot ${a.paymentsMade>=12?'paid':a.paymentsMade>0?'pending':'outstanding'}"></span>${a.paymentsMade>=12?'Complete':a.paymentsMade>0?'In Progress':'Pending'}</td>
+                </tr>`);
+              }
+              return rows;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+ 
+function renderCosts() {
+  const programs = [
+    {name:"PA <60 credits", tuition:10439, fees:320, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:22959, maxNCAA:22959},
+    {name:"PA 60+ credits", tuition:11260, fees:320, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:23780, maxNCAA:23780},
+    {name:"PA Sci/IST/EMS", tuition:12397, fees:320, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:24917, maxNCAA:24917},
+    {name:"PA Bus/Eng", tuition:13389, fees:320, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:25909, maxNCAA:25909},
+    {name:"Non-PA <60", tuition:22287, fees:320, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:34807, maxNCAA:34807},
+    {name:"Non-PA 60+", tuition:23406, fees:320, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:35926, maxNCAA:35926},
+    {name:"Intl <60", tuition:22287, fees:1116, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:35603, maxNCAA:35603},
+    {name:"Intl 60+", tuition:23406, fees:1116, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:36722, maxNCAA:36722},
+    {name:"PA Graduate", tuition:13243, fees:320, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:25763, maxNCAA:25763},
+    {name:"PA MBA", tuition:16176, fees:320, room:5968, greenberg:1440, meals:1730, books:400, coa:2662, maxPSU:28696, maxNCAA:28696},
+  ];
+  const housing = [
+    {loc:"Off-Campus", price:5968}, {loc:"Curtin", price:4766}, {loc:"Hamilton", price:4150},
+    {loc:"Martin", price:4766}, {loc:"Nittany Apt - Garden", price:5650}, {loc:"Nittany Apt - Townhomes", price:5872}
+  ];
+ 
+  return `
+    <h2 style="font-size:16px; font-weight:700; color:var(--navy); margin-bottom:20px; text-transform:uppercase; letter-spacing:0.5px;">
+      Program Costs Reference — 2026-27 Base Year
+    </h2>
+    <div class="card animate-in" style="margin-bottom:24px">
+      <div class="card-header">⚙ Cost of Attendance by Program Type</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Program Type</th><th class="right">Tuition</th><th class="right">Fees</th>
+            <th class="right">Room</th><th class="right">Greenberg</th><th class="right">Meals</th>
+            <th class="right">Books</th><th class="right">COA</th>
+            <th class="right" style="background:var(--navy);color:white">Max PSU</th>
+            <th class="right" style="background:var(--navy);color:white">Max NCAA</th>
+          </tr></thead>
+          <tbody>
+            ${programs.map(p => `
+              <tr>
+                <td style="font-weight:600">${p.name}</td>
+                <td class="right mono">${fmt(p.tuition)}</td>
+                <td class="right mono">${fmt(p.fees)}</td>
+                <td class="right mono">${fmt(p.room)}</td>
+                <td class="right mono">${fmt(p.greenberg)}</td>
+                <td class="right mono">${fmt(p.meals)}</td>
+                <td class="right mono">${fmt(p.books)}</td>
+                <td class="right mono">${fmt(p.coa)}</td>
+                <td class="right mono" style="font-weight:700">${fmt(p.maxPSU)}</td>
+                <td class="right mono" style="font-weight:700">${fmt(p.maxNCAA)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+ 
+    <div class="dash-grid animate-in" style="animation-delay:0.1s">
+      <div class="card">
+        <div class="card-header">🏠 Housing Costs</div>
+        <div style="padding:4px 0">
+          <table>
+            <thead><tr><th>Location</th><th class="right">Per Semester</th><th class="right">Annual</th></tr></thead>
+            <tbody>
+              ${housing.map(h => `
+                <tr>
+                  <td style="font-weight:600">${h.loc}</td>
+                  <td class="right mono">${fmt(h.price)}</td>
+                  <td class="right mono">${fmt(h.price * 2)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">⚙ Configuration</div>
+        <div style="padding:20px">
+          <table>
+            <tr><td style="color:var(--gray-600)">Annual Inflation Rate</td><td class="right mono" style="font-weight:600">3.0%</td></tr>
+            <tr><td style="color:var(--gray-600)">PSU Equivalency Base</td><td class="right mono" style="font-weight:600">$66,434</td></tr>
+            <tr><td style="color:var(--gray-600)">Base Year</td><td class="right mono" style="font-weight:600">2026-2027</td></tr>
+            <tr><td style="color:var(--gray-600)">Projection Years</td><td class="right mono" style="font-weight:600">4</td></tr>
+          </table>
+          <div style="margin-top:20px; padding:12px; background:var(--amber-light); border-radius:var(--radius); font-size:12px; color:var(--amber);">
+            <strong>Note:</strong> All costs shown are for demonstration purposes. Actual program costs subject to university approval.
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+ 
+// ════════════════════════════════════════════════
+// ROUTER & EVENT BINDING
+// ════════════════════════════════════════════════
+ 
+const VIEWS = {
+  dashboard: renderDashboard,
+  athletes: renderAthletes,
+  compensation: renderCompensation,
+  projection: renderProjection,
+  payments: renderPayments,
+  costs: renderCosts,
+};
+ 
+function render() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = VIEWS[state.view]();
+  bindEvents();
+}
+ 
+function bindEvents() {
+  // Sport selector
+  const sel = document.getElementById('sportSelect');
+  if (sel) sel.addEventListener('change', e => { state.sport = e.target.value; render(); });
+ 
+  // Search
+  const search = document.getElementById('searchInput');
+  if (search) {
+    search.addEventListener('input', e => { state.search = e.target.value; render(); document.getElementById('searchInput')?.focus(); });
+  }
+ 
+  // Status filter
+  const statusF = document.getElementById('statusFilter');
+  if (statusF) statusF.addEventListener('change', e => { state.statusFilter = e.target.value; render(); });
+ 
+  // Year pills
+  document.querySelectorAll('.year-pill').forEach(pill => {
+    pill.addEventListener('click', () => { state.year = parseInt(pill.dataset.year); render(); });
+  });
+ 
+  // Sidebar
+  document.querySelectorAll('.sidebar-item').forEach(item => {
+    item.addEventListener('click', () => {
+      state.view = item.dataset.view;
+      document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      render();
+    });
+  });
+}
+ 
+render();
+</script>
+</body>
+</html>
